@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Calculadora</h1>
+        <form method="post">
+            <label for="primer_numero">Primer número</label>
+            <input type="number" id="primer_numero" name="primer_numero" step="any" value="{{ primer_numero }}" required>
+
+            <label for="segundo_numero">Segundo número</label>
+            <input type="number" id="segundo_numero" name="segundo_numero" step="any" value="{{ segundo_numero }}" required>
+
+            <label for="operacion">Operación</label>
+            <select id="operacion" name="operacion">
+                <option value="suma" {% if operacion == 'suma' %}selected{% endif %}>Suma</option>
+                <option value="resta" {% if operacion == 'resta' %}selected{% endif %}>Resta</option>
+                <option value="multiplicacion" {% if operacion == 'multiplicacion' %}selected{% endif %}>Multiplicación</option>
+                <option value="division" {% if operacion == 'division' %}selected{% endif %}>División</option>
+            </select>
+
+            <button type="submit">Calcular</button>
+        </form>
+        {% if resultado is not none %}
+        <p class="resultado">Resultado: {{ resultado }}</p>
+        {% endif %}
+        {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+    </main>
+</body>
+</html>
